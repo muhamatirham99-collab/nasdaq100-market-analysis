@@ -1,0 +1,102 @@
+Ticker,Company,Sector,Industry
+ADBE,Adobe Inc.,Technology,Software - Application
+AMD,"Advanced Micro Devices, Inc.",Technology,Semiconductors
+ABNB,"Airbnb, Inc.",Consumer Cyclical,Travel Services
+GOOGL,Alphabet Inc.,Communication Services,Internet Content & Information
+GOOG,Alphabet Inc.,Communication Services,Internet Content & Information
+AMZN,"Amazon.com, Inc.",Consumer Cyclical,Internet Retail
+AEP,"American Electric Power Company, Inc.",Utilities,Utilities - Regulated Electric
+AMGN,Amgen Inc.,Healthcare,Drug Manufacturers - General
+ADI,"Analog Devices, Inc.",Technology,Semiconductors
+ANT,"Anthropic, PBC",Technology,Software - Application
+AAPL,Apple Inc.,Technology,Consumer Electronics
+AMAT,"Applied Materials, Inc.",Technology,Semiconductor Equipment & Materials
+APP,AppLovin Corporation,Communication Services,Advertising Agencies
+ARM,Arm Holdings plc,Technology,Semiconductors
+ASML,ASML Holding N.V.,Technology,Semiconductor Equipment & Materials
+ALAB,"Astera Labs, Inc.",Technology,Semiconductors
+ADSK,"Autodesk, Inc.",Technology,Software - Application
+ADP,"Automatic Data Processing, Inc.",Technology,Software - Application
+AXON,"Axon Enterprise, Inc.",Industrials,Aerospace & Defense
+BKR,Baker Hughes Company,Energy,Oil & Gas Equipment & Services
+BKNG,Booking Holdings Inc.,Consumer Cyclical,Travel Services
+AVGO,Broadcom Inc.,Technology,Semiconductors
+CDNS,"Cadence Design Systems, Inc.",Technology,Software - Application
+CTAS,Cintas Corporation,Industrials,Specialty Business Services
+CSCO,"Cisco Systems, Inc.",Technology,Communication Equipment
+CCEP,Coca-Cola Europacific Partners PLC,Consumer Defensive,Beverages - Non-Alcoholic
+CMCSA,Comcast Corporation,Communication Services,Telecom Services
+CEG,Constellation Energy Corporation,Utilities,Utilities - Independent Power Producers
+CPRT,"Copart, Inc.",Industrials,Specialty Business Services
+COST,Costco Wholesale Corporation,Consumer Defensive,Discount Stores
+CRWD,"CrowdStrike Holdings, Inc.",Technology,Software - Infrastructure
+CSX,CSX Corporation,Industrials,Railroads
+DDOG,"Datadog, Inc.",Technology,Software - Application
+FANG,"Diamondback Energy, Inc.",Energy,Oil & Gas E&P
+DASH,"DoorDash, Inc.",Consumer Cyclical,Internet Retail
+EXC,Exelon Corporation,Utilities,Utilities - Regulated Electric
+FAST,Fastenal Company,Industrials,Industrial Distribution
+FER,Ferrovial N.V.,Industrials,Engineering & Construction
+FTNT,"Fortinet, Inc.",Technology,Software - Infrastructure
+GEHC,GE HealthCare Technologies Inc.,Healthcare,Medical Devices
+GM,General Motors Company,Consumer Cyclical,Auto Manufacturers
+GILD,"Gilead Sciences, Inc.",Healthcare,Drug Manufacturers - General
+HLT,Hilton Worldwide Holdings Inc.,Consumer Cyclical,Lodging
+HONA,Honeywell Aerospace Inc.,Industrials,Aerospace & Defense
+HON,Honeywell International Inc.,Industrials,Conglomerates
+IDXX,"IDEXX Laboratories, Inc.",Healthcare,Diagnostics & Research
+INTC,Intel Corporation,Technology,Semiconductors
+INTU,Intuit Inc.,Technology,Software - Application
+ISRG,"Intuitive Surgical, Inc.",Healthcare,Medical Instruments & Supplies
+KDP,Keurig Dr Pepper Inc.,Consumer Defensive,Beverages - Non-Alcoholic
+KMB,Kimberly-Clark Corporation,Consumer Defensive,Household & Personal Products
+KLAC,KLA Corporation,Technology,Semiconductor Equipment & Materials
+LRCX,Lam Research Corporation,Technology,Semiconductor Equipment & Materials
+LIN,Linde plc,Basic Materials,Specialty Chemicals
+LITE,Lumentum Holdings Inc.,Technology,Communication Equipment
+MAR,"Marriott International, Inc.",Consumer Cyclical,Lodging
+MRVL,"Marvell Technology, Inc.",Technology,Semiconductors
+MDLN,Medline Inc.,Healthcare,Medical Instruments & Supplies
+MELI,"MercadoLibre, Inc.",Consumer Cyclical,Internet Retail
+META,"Meta Platforms, Inc.",Communication Services,Internet Content & Information
+MU,"Micron Technology, Inc.",Technology,Semiconductors
+MSFT,Microsoft Corporation,Technology,Software - Infrastructure
+MSTR,Strategy Inc,Technology,Software - Application
+MRNA,"Moderna, Inc.",Healthcare,Biotechnology
+MDLZ,"Mondelez International, Inc.",Consumer Defensive,Confectioners
+MPWR,"Monolithic Power Systems, Inc.",Technology,Semiconductors
+MNST,Monster Beverage Corporation,Consumer Defensive,Beverages - Non-Alcoholic
+NBIS,Nebius Group,Communication Services,Internet Content & Information
+NFLX,"Netflix, Inc.",Communication Services,Entertainment
+NVDA,NVIDIA Corporation,Technology,Semiconductors
+NXPI,NXP Semiconductors N.V.,Technology,Semiconductors
+ORLY,"O'Reilly Automotive, Inc.",Consumer Cyclical,Auto Parts
+PCAR,PACCAR Inc,Industrials,Farm & Heavy Construction Machinery
+PLTR,Palantir Technologies Inc.,Technology,Software - Infrastructure
+PANW,"Palo Alto Networks, Inc.",Technology,Software - Infrastructure
+PAYX,"Paychex, Inc.",Technology,Software - Application
+PYPL,"PayPal Holdings, Inc.",Financial Services,Credit Services
+PDD,PDD Holdings Inc.,Consumer Cyclical,Internet Retail
+PEP,"PepsiCo, Inc.",Consumer Defensive,Beverages - Non-Alcoholic
+QCOM,QUALCOMM Incorporated,Technology,Semiconductors
+REGN,"Regeneron Pharmaceuticals, Inc.",Healthcare,Biotechnology
+RKLB,Rocket Lab Corporation,Industrials,Aerospace & Defense
+ROP,"Roper Technologies, Inc.",Technology,Software - Application
+ROST,"Ross Stores, Inc.",Consumer Cyclical,Apparel Retail
+SNDK,Sandisk Corporation,Technology,Computer Hardware
+STX,Seagate Technology Holdings plc,Technology,Computer Hardware
+SHOP,Shopify Inc.,Technology,Software - Application
+SPCX,Space Exploration Technologies Corp.,Industrials,Aerospace & Defense
+SBUX,Starbucks Corporation,Consumer Cyclical,Restaurants
+SNPS,"Synopsys, Inc.",Technology,Software - Infrastructure
+TMUS,"T-Mobile US, Inc.",Communication Services,Telecom Services
+TTWO,"Take-Two Interactive Software, Inc.",Communication Services,Electronic Gaming & Multimedia
+TER,"Teradyne, Inc.",Technology,Semiconductor Equipment & Materials
+TSLA,"Tesla, Inc.",Consumer Cyclical,Auto Manufacturers
+TXN,Texas Instruments Incorporated,Technology,Semiconductors
+TRI,Thomson Reuters Corporation,Industrials,Specialty Business Services
+VRTX,Vertex Pharmaceuticals Incorporated,Healthcare,Biotechnology
+WMT,Walmart Inc.,Consumer Defensive,Discount Stores
+WDC,Western Digital Corporation,Technology,Computer Hardware
+WDAY,"Workday, Inc.",Technology,Software - Application
+XEL,Xcel Energy Inc.,Utilities,Utilities - Regulated Electric
