@@ -1,0 +1,4 @@
+Metric,Value,As_Of,Source
+Risk_Free_Rate_Pct,5.0279998779296875,2026-12-23,Yahoo Finance ^TNX (10Y US Treasury Yield)
+QQQ_Return_1Y_Pct,9.938870052567662,2026-12-23,Yahoo Finance QQQ adjusted close
+Market_Data_As_Of,2026-12-23,2026-12-23,Yahoo Finance daily close
