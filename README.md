@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-1A7F37.svg)](LICENSE)
 [![Data: Yahoo Finance](https://img.shields.io/badge/Data-Yahoo%20Finance-6001D2?logo=yahoo&logoColor=white)](https://finance.yahoo.com/)
 [![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](app/dashboard.py)
-[![Automated Refresh](https://img.shields.io/badge/Data%20Refresh-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/refresh-data.yml)
+[![Automated Refresh](https://img.shields.io/badge/Data%20Refresh-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](docs/refresh-data.yml)
 [![Constituents](https://img.shields.io/badge/Constituents-101-0969DA)](#)
 
 </div>
@@ -146,6 +146,8 @@ python scripts/generate_charts.py
 streamlit run app/dashboard.py
 ```
 
+> 🔄 **Enable Auto-Refresh:** Copy `docs/refresh-data.yml` to `.github/workflows/refresh-data.yml` (or add it via the GitHub web UI) to activate the weekday data-refresh workflow. GitHub requires the `workflow` token scope for API-based workflow creation.
+
 ---
 
 ## 📂 Repository Architecture
@@ -155,7 +157,8 @@ nasdaq100-market-analysis/
 ├── README.md                          ← You are here
 ├── requirements.txt
 ├── LICENSE
-├── .github/workflows/refresh-data.yml ← Auto-refresh pipeline (weekdays 22:00 UTC)
+├── docs/refresh-data.yml              ← Auto-refresh workflow (weekdays 22:00 UTC)
+│                                         copy to .github/workflows/ to activate
 ├── app/
 │   └── dashboard.py                   ← Interactive Streamlit screener
 ├── scripts/
