@@ -1,0 +1,95 @@
+# MU — Micron Technology, Inc. · DCF Valuation Tearsheet
+
+> **Quant Rank #2** · Sector: Technology · Quant Score: **89.2** (`Strong Buy`) · DCF Verdict: `Overvalued`
+> Data as of **2026-12-23** · Price currency: USD · Financial statements: USD · *Model output, not investment advice.*
+
+## 1. Valuation Summary
+**DCF Verdict: `Overvalued`** — Base fair value **$562.18** vs. current price **$771.03** → **-27.1%** (USD, per share).
+
+| Scenario | Initial growth (Y1) | Terminal g | WACC | Fair value / share | Upside vs. price |
+|:---|---:|---:|---:|---:|---:|
+| Bear | 15.0% | 1.5% | 16.54% | $435.97 | -43.5% |
+| **Base** | 25.0% | 2.5% | 16.04% | **$562.18** | **-27.1%** |
+| Bull | 35.0% | 3.0% | 15.54% | $710.29 | -7.9% |
+
+> **Reverse DCF:** At the Base WACC (16.04%) and terminal g (2.5%), the current price implies a **44.3%** initial FCF growth rate (Year 1) fading to 2.5% by Year 5.
+
+## 2. Inputs & Assumptions
+| Component | Value | Status | Source |
+|:---|---:|:---|:---|
+| Current price | $771.03 | Fact | Yahoo Finance (2026-12-23) |
+| Market capitalization | $871.77B | Fact | Yahoo Finance |
+| TTM Free Cash Flow (FCF proxy) | $47.33B | Fact | Yahoo Finance (TTM) |
+| Revenue growth YoY | 366.3% | Fact | Yahoo Finance |
+| Beta | 2.46 | Fact | Yahoo Finance Beta |
+| Risk-free rate (10Y UST) | 5.028% | Fact | Yahoo Finance ^TNX |
+| Equity risk premium | 4.5% | **Assumption** | Model constant |
+| Credit spread (pre-tax cost of debt = Rf + spread) | 1.5% | **Assumption** | Model constant |
+| Tax rate | 21% | **Assumption** | US statutory rate |
+| WACC (Base) | 16.04% | Derived (Fact inputs + Assumptions) | CAPM + after-tax cost of debt |
+| Initial FCF growth (Y1, Base) | 25.0% | **Assumption** | Observed revenue growth, clamped 0–25% |
+| Initial FCF growth (Y1, Bull / Bear) | 35.0% / 15.0% | **Assumption** | Base ±10pp (cap 35%, floor 0%) |
+| Terminal growth (Base) | 2.5% | **Assumption** | Model constant |
+| Cash & equivalents | $74.91B | Fact | Yahoo Finance (latest balance sheet) |
+| Total debt | $4.74B | Fact | Yahoo Finance (latest balance sheet) |
+| Shares outstanding | 1,130.66M | Fact | Yahoo Finance |
+
+## 3. Base-Case Projection (USD)
+| Year | FCF growth | FCF | PV @ WACC |
+|---:|---:|---:|---:|
+| 1 | 25.00% | $59.16B | $50.98B |
+| 2 | 19.38% | $70.62B | $52.45B |
+| 3 | 13.75% | $80.33B | $51.41B |
+| 4 | 8.12% | $86.86B | $47.91B |
+| 5 | 2.50% | $89.03B | $42.32B |
+| Terminal value (Gordon) | — | — | $320.39B (PV) |
+
+| Bridge (Base) | USD |
+|:---|---:|
+| PV of explicit FCF (Years 1–5) | $245.07B |
+| PV of terminal value | $320.39B |
+| Enterprise value | $565.46B |
+| + Cash & equivalents | +$74.91B |
+| − Total debt | −$4.74B |
+| **Equity value** | **$635.63B** |
+| ÷ Shares outstanding | 1,130.66M |
+| **Fair value per share (Base)** | **$562.18** |
+
+## 4. Sensitivity Analysis — Fair Value per Share (Base growth path)
+| WACC \ Terminal g | 1.5% | 2.0% | 2.5% | 3.0% |
+|:---|---:|---:|---:|---:|
+| 15.04% | $568.75 | $585.63 | $603.86 | $623.59 |
+| 15.54% | $549.86 | $565.44 | $582.21 | $600.32 |
+| 16.04% | $532.29 | $546.70 | $562.18 | $578.84 |
+| 16.54% | $515.89 | $529.26 | $543.58 | $558.96 |
+| 17.04% | $500.56 | $512.99 | $526.28 | $540.50 |
+
+> `N/M` = not meaningful (WACC ≤ terminal growth). WACC rows = Base WACC ± 0 / 50 / 100 bps.
+
+## 5. Multiple Check (sanity check, not a valuation input)
+| Multiple | Value | Status |
+|:---|---:|:---|
+| Forward P/E | 3.7x | Yahoo Finance |
+| EV/EBITDA | 5.1x | Yahoo Finance |
+| Price / Book | 4.8x | Yahoo Finance |
+| FCF yield (TTM FCF / market cap) | 5.4% | Derived |
+
+> Interpretation note: a DCF is an assumption-driven estimate, not a price target. Compare the Base/Bull/Bear range with the current price and the multiples above before drawing conclusions.
+
+## 6. Data Gaps & Checklist
+- [ ] Historical financial statements (3–5 years) and quarterly trend
+- [ ] Detailed capex, D&A, working-capital changes (ΔNWC) for a full UFCF build
+- [ ] Interest expense & maturity profile (cost of debt is assumed as Rf + spread)
+- [ ] Diluted share count / SBC dilution schedule
+- [ ] Management guidance, backlog/KPIs and earnings-call transcript
+- [ ] Non-operating assets, minority interests, leases & off-balance-sheet items
+- [ ] Segment-level FCF quality (FCF proxy is Yahoo Finance TTM free cash flow)
+
+## 7. Key Caveats
+- FCF from Yahoo Finance is used as a proxy for unlevered free cash flow; it is grown directly at the revenue-growth assumption (margin held constant).
+- The DCF uses shares outstanding, not diluted shares; SBC dilution is not modelled.
+- A single set of transparent model constants (ERP, credit spread, tax rate, terminal growth, growth bands) is applied to every company; company-specific judgement is not embedded.
+- For non-USD financial statements or missing core inputs, valuation is intentionally shown as `N/A` instead of forcing a target price.
+
+---
+*Generated by `scripts/dcf_valuation.py` from Yahoo Finance data (as of 2026-12-23). Facts are reported figures; Assumptions are explicit model inputs; N/A means unavailable or not meaningful. Verify against primary filings (10-K/10-Q) before acting.*
