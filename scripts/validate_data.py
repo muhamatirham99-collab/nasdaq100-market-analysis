@@ -59,6 +59,14 @@ def main():
     for f in REQUIRED_CHARTS:
         p = ASSETS / f
         add("Files", f"assets/{f} exists", p.exists(), f"{p.stat().st_size/1024:.1f} KB" if p.exists() else "missing")
+        if p.exists():
+            try:
+                import xml.etree.ElementTree as ET
+                ET.parse(p)
+                svg_ok, svg_detail = True, "well-formed SVG XML"
+            except Exception as e:
+                svg_ok, svg_detail = False, str(e)[:120]
+            add("Files", f"assets/{f} is valid SVG XML", svg_ok, svg_detail)
     for f in ["docs/tearsheets/README.md", "docs/valuation/README.md", "README.md"]:
         p = ROOT / f
         add("Files", f"{f} exists", p.exists(), f"{p.stat().st_size/1024:.1f} KB" if p.exists() else "missing")
