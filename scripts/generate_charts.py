@@ -44,7 +44,9 @@ plt.rcParams.update({
     "grid.color": "#E8ECF0",
     "grid.linewidth": 0.7,
     "font.family": "DejaVu Sans",
-    "svg.fonttype": "path",
+    # Keep SVG text as real <text> (small files, selectable, no huge embedded glyph paths;
+    # also keeps every chart safely under the 50 KB GitHub MCP file-content limit).
+    "svg.fonttype": "none",
     "font.size": 11,
     "axes.titlesize": 15,
     "axes.titleweight": "bold",
