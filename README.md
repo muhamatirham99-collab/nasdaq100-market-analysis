@@ -1,110 +1,192 @@
-# 📈 Nasdaq-100 (US100) Quantitative Market Intelligence & Equity Audit
-*Institutional-grade financial screening, fundamental factor analysis, and sector valuation metrics auto-generated via Python & Yahoo Finance API.*
+<div align="center">
+
+# 📈 Nasdaq-100 Quantitative Intelligence Engine
+
+**Institutional-grade fundamental screening, multi-factor scoring, and visual analytics for all 101 Nasdaq-100 constituents.**
+
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1A7F37.svg)](LICENSE)
+[![Data: Yahoo Finance](https://img.shields.io/badge/Data-Yahoo%20Finance-6001D2?logo=yahoo&logoColor=white)](https://finance.yahoo.com/)
+[![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](app/dashboard.py)
+[![Automated Refresh](https://img.shields.io/badge/Data%20Refresh-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/refresh-data.yml)
+[![Constituents](https://img.shields.io/badge/Constituents-101-0969DA)](#)
+
+</div>
 
 ---
 
-## 🎯 Executive Summary
-This repository provides an institutional-grade quantitative breakdown of all **101 constituents** in the **Nasdaq-100 Index**. Built for fundamental analysts, portfolio managers, and quantitative researchers, this dataset cross-examines market capitalization concentrations, forward price-to-earnings multiples, capital efficiency (ROE), net profit margins, free cash flow (FCF) conversion, and Wall Street consensus upside potential.
+## 🚀 What Makes This Repository Different
+
+Most stock datasets are just raw CSVs. This project is a **complete quantitative research stack**:
+
+| Feature | Description |
+|:---|:---|
+| 📊 **Full 33-metric fundamental dataset** | Every one of the 101 Nasdaq-100 constituents — valuation, margins, ROE, ROA, FCF, balance sheet, analyst targets |
+| 🧮 **Multi-factor Quant Score (0–100)** | Five-pillar percentile model: Value 25% · Quality 25% · Growth 20% · Cash Flow 15% · Sentiment 15% |
+| 📈 **6 publication-grade charts** | Auto-generated via `matplotlib`, embedded directly in this README |
+| 🖥️ **Interactive Streamlit screener** | Filter by sector, market cap, score & signal with live Plotly charts |
+| 🔄 **Fully automated pipeline** | GitHub Actions refreshes prices, fundamentals, scores & charts every weekday after US close |
+| 🧪 **Reproducible scripts** | Clean `scripts/` pipeline: fetch → score → visualize |
 
 ---
 
-## 🏛️ Sector Concentration & Valuation Matrix
-The Nasdaq-100 remains heavily anchored by **Technology** and **Communication Services**, which together command over 70% of the index's total market capitalization.
+## 🧮 Composite Quantitative Score — Top 20 Ranking
 
-| Sector | Companies | Total Market Cap (USD) | Avg. Forward P/E | Avg. Net Margin | Avg. ROE |
-|:---|---:|---:|---:|---:|---:|
-| **Technology** | 42 | $23.38 Trillion | 19.8x | 21.9% | 44.1% |
-| **Communication Services** | 9 | $9.69 Trillion | 11.5x | 27.8% | 45.5% |
-| **Consumer Cyclical** | 13 | $5.47 Trillion | 34.5x | 15.5% | 21.8% |
-| **Industrials** | 12 | $2.67 Trillion | 98.4x | 10.5% | 20.7% |
-| **Consumer Defensive** | 8 | $1.93 Trillion | 24.4x | 10.8% | 32.1% |
-| **Healthcare** | 9 | $1.08 Trillion | 14.7x | 2.6% | 18.8% |
-| **Utilities** | 4 | $0.26 Trillion | 17.6x | 13.8% | 12.4% |
-| **Basic Materials** | 1 | $0.23 Trillion | 25.6x | 19.3% | 17.7% |
-| **Energy** | 2 | $0.09 Trillion | 12.6x | 10.9% | 10.0% |
-| **Financial Services** | 1 | $0.05 Trillion | 9.4x | 13.8% | 23.8% |
+Each stock is percentile-ranked within the index across five pillars, then combined into a weighted score:
+
+| Pillar | Weight | Metrics |
+|:---|---:|:---|
+| **Value** | 25% | Forward P/E (inverted) |
+| **Quality** | 25% | Net margin · Operating margin · ROE |
+| **Growth** | 20% | Revenue growth · Earnings growth |
+| **Cash Flow** | 15% | Free cash flow yield (FCF / Market Cap) |
+| **Sentiment** | 15% | Analyst consensus upside (Target / Close − 1) |
+
+> Signals: `≥80` Strong Buy · `65–79` Buy · `50–64` Hold · `35–49` Underweight · `<35` Avoid
+
+| # | Ticker | Company | Sector | Market Cap | Fwd P/E | Net Margin | ROE | Rev Growth | Score | Signal |
+|---:|:---|:---|:---|---:|---:|---:|---:|---:|---:|:---|
+| 1 | **SNDK** | Sandisk Corporation | Technology | $104.5B | 2.6x | 67.0% | 141.2% | +377.9% | **98.3** | `Strong Buy` |
+| 2 | **MU** | Micron Technology, Inc. | Technology | $904.5B | 3.9x | 69.3% | 104.5% | +366.3% | **94.2** | `Strong Buy` |
+| 3 | **NVDA** | NVIDIA Corporation | Technology | $3.39T | 8.5x | 62.5% | 117.4% | +103.2% | **87.1** | `Strong Buy` |
+| 4 | **WDC** | Western Digital Corporation | Technology | $137.2B | 9.2x | 69.2% | 129.6% | +55.5% | **82.5** | `Strong Buy` |
+| 5 | **STX** | Seagate Technology Holdings plc | Technology | $140.4B | 9.5x | 31.9% | 259.4% | +61.0% | **81.9** | `Strong Buy` |
+| 6 | **LRCX** | Lam Research Corporation | Technology | $238.8B | 15.7x | 32.3% | 70.1% | +54.4% | **76.3** | `Buy` |
+| 7 | **AVGO** | Broadcom Inc. | Technology | $1.91T | 13.0x | 42.7% | 46.9% | +96.7% | **74.8** | `Buy` |
+| 8 | **ADSK** | Autodesk, Inc. | Technology | $44.9B | 15.1x | 23.0% | 55.5% | +16.6% | **72.6** | `Buy` |
+| 9 | **AMAT** | Applied Materials, Inc. | Technology | $250.1B | 12.8x | 29.3% | 43.4% | +53.1% | **72.4** | `Buy` |
+| 10 | **NFLX** | Netflix, Inc. | Communication Services | $259.0B | 16.8x | 29.7% | 53.5% | +11.8% | **71.1** | `Buy` |
+| 11 | **INTU** | Intuit Inc. | Technology | $72.8B | 10.7x | 22.0% | 25.6% | +12.1% | **71.0** | `Buy` |
+| 12 | **FANG** | Diamondback Energy, Inc. | Energy | $47.8B | 8.2x | 11.6% | 4.9% | +32.0% | **69.5** | `Buy` |
+| 13 | **ASML** | ASML Holding N.V. | Technology | $542.9B | 22.0x | 34.1% | 65.6% | +55.2% | **67.8** | `Buy` |
+| 14 | **TER** | Teradyne, Inc. | Technology | $38.1B | 20.1x | 27.5% | 42.7% | +69.8% | **67.8** | `Buy` |
+| 15 | **BKNG** | Booking Holdings Inc. | Consumer Cyclical | $112.5B | 12.4x | 25.5% | nan% | -1.3% | **66.9** | `Buy` |
+| 16 | **ADI** | Analog Devices, Inc. | Technology | $177.7B | 18.6x | 32.9% | 14.8% | +42.2% | **66.0** | `Buy` |
+| 17 | **PDD** | PDD Holdings Inc. | Consumer Cyclical | $124.9B | 7.0x | 20.5% | 21.3% | +0.1% | **64.8** | `Hold` |
+| 18 | **TMUS** | T-Mobile US, Inc. | Communication Services | $178.5B | 11.8x | 12.0% | 19.4% | +7.4% | **64.4** | `Hold` |
+| 19 | **KLAC** | KLA Corporation | Technology | $191.6B | 20.9x | 36.2% | 91.4% | +28.9% | **64.1** | `Hold` |
+| 20 | **NXPI** | NXP Semiconductors N.V. | Technology | $68.7B | 14.9x | 23.4% | 28.7% | +19.3% | **63.7** | `Hold` |
 
 ---
 
-## 🏆 Top 15 Index Heavyweights (Market Capitalization)
-| Ticker | Company Name | Sector | Market Cap | Close Price | Forward P/E | Net Margin | ROE |
-|:---|:---|:---|---:|---:|---:|---:|---:|
-| **AAPL** | Apple Inc. | Technology | $4,970.2B | $342.01 | 32.3x | 27.6% | 142.3% |
-| **GOOGL** | Alphabet Inc. (A) | Comm. Services | $3,567.2B | $290.16 | 18.8x | 50.0% | 44.3% |
-| **GOOG** | Alphabet Inc. (C) | Comm. Services | $3,514.5B | $285.87 | 18.5x | 50.0% | 44.3% |
-| **MSFT** | Microsoft Corp. | Technology | $3,406.8B | $458.76 | 18.9x | 41.2% | 34.2% |
-| **NVDA** | NVIDIA Corporation | Technology | $3,394.6B | $141.44 | 8.5x | 62.5% | 117.4% |
-| **AMZN** | Amazon.com, Inc. | Consumer Cycl. | $2,915.4B | $269.62 | 24.7x | 16.9% | 27.4% |
-| **SPCX** | SpaceX | Industrials | $2,061.2B | $151.77 | 45.6x | -8.6% | N/A |
-| **ANT** | Anthropic, PBC | Technology | $1,984.9B | $148.50 | -356.2x | 0.0% | N/A |
-| **AVGO** | Broadcom Inc. | Technology | $1,912.6B | $399.79 | 13.0x | 42.7% | 46.9% |
-| **META** | Meta Platforms | Comm. Services | $1,846.9B | $722.49 | 20.3x | 31.1% | 32.3% |
-| **TSLA** | Tesla, Inc. | Consumer Cycl. | $1,547.7B | $391.54 | 181.2x | 3.1% | 3.8% |
-| **WMT** | Walmart Inc. | Consumer Def. | $963.4B | $121.66 | 37.7x | 2.8% | 20.6% |
-| **MU** | Micron Technology | Technology | $904.5B | $800.00 | 3.9x | 69.3% | 104.5% |
-| **AMD** | Advanced Micro Dev. | Technology | $835.7B | $504.94 | 28.6x | 16.8% | 12.0% |
-| **ASML** | ASML Holding N.V. | Technology | $542.9B | $1,408.56 | 22.0x | 34.1% | 65.6% |
+## 📸 Visual Analytics
+
+### Valuation vs Growth Matrix — Bubble Size = Market Cap
+*Bottom-left = cheap quality · Top-left = high growth at low multiple · Bottom-right = expensive*
+
+![Valuation vs Growth](assets/valuation_vs_growth.svg)
+
+### Top 15 Constituents by Market Capitalization
+![Top 15 Market Cap](assets/top15_marketcap.svg)
+
+### Index Sector Allocation — $44.9 Trillion Total
+![Sector Allocation](assets/sector_allocation.svg)
+
+### Multi-Factor Quant Score Ranking
+![Quant Score Top 20](assets/quant_score_top20.svg)
+
+### Free Cash Flow Powerhouses
+![FCF Leaders](assets/fcf_leaders.svg)
+
+### Top Dividend Payers
+![Dividend Yield](assets/dividend_yield.svg)
 
 ---
 
-## 💰 Top Free Cash Flow (FCF) Powerhouses
-Robust cash generation isolates firms capable of self-funding R&D, dividends, and share buybacks without balance sheet strain:
+## 💰 Top 10 Free Cash Flow Generators
 
-| Ticker | Company Name | Sector | Market Cap | Free Cash Flow (USD M) | Net Margin |
+| Ticker | Company | Sector | FCF | Net Margin | Fwd P/E |
 |:---|:---|:---|---:|---:|---:|
-| **AAPL** | Apple Inc. | Technology | $4970.2B | $105,658.4M | 27.6% |
-| **NVDA** | NVIDIA Corporation | Technology | $3394.6B | $77,337.6M | 62.5% |
-| **PDD** | PDD Holdings Inc. | Consumer Cyclical | $124.9B | $55,053.6M | 20.5% |
-| **MU** | Micron Technology, Inc. | Technology | $904.5B | $47,328.4M | 69.3% |
-| **AVGO** | Broadcom Inc. | Technology | $1912.6B | $33,231.0M | 42.7% |
-| **GM** | General Motors Company | Consumer Cyclical | $77.1B | $28,518.3M | 2.1% |
-| **NFLX** | Netflix, Inc. | Communication Services | $259.0B | $25,475.8M | 29.7% |
-| **COST** | Costco Wholesale Corporation | Consumer Defensive | $457.3B | $19,721.0M | 3.1% |
-| **META** | Meta Platforms, Inc. | Communication Services | $1846.9B | $16,848.5M | 31.1% |
-| **TMUS** | T-Mobile US, Inc. | Communication Services | $178.5B | $16,361.0M | 12.0% |
+| **AAPL** | Apple Inc. | Technology | $105.7B | 27.6% | 32.3x |
+| **NVDA** | NVIDIA Corporation | Technology | $77.3B | 62.5% | 8.5x |
+| **PDD** | PDD Holdings Inc. | Consumer Cyclical | $55.1B | 20.5% | 7.0x |
+| **MU** | Micron Technology, Inc. | Technology | $47.3B | 69.3% | 3.9x |
+| **AVGO** | Broadcom Inc. | Technology | $33.2B | 42.7% | 13.0x |
+| **GM** | General Motors Company | Consumer Cyclical | $28.5B | 2.1% | 6.1x |
+| **NFLX** | Netflix, Inc. | Communication Services | $25.5B | 29.7% | 16.8x |
+| **COST** | Costco Wholesale Corporation | Consumer Defensive | $19.7B | 3.1% | 41.1x |
+| **META** | Meta Platforms, Inc. | Communication Services | $16.8B | 31.1% | 20.3x |
+| **TMUS** | T-Mobile US, Inc. | Communication Services | $16.4B | 12.0% | 11.8x |
+
+## 🏦 Top 10 Dividend Payers
+
+| Ticker | Company | Dividend Yield | Payout Ratio | Market Cap |
+|:---|:---|---:|---:|---:|
+| **CMCSA** | Comcast Corporation | 5.17% | 42% | $93.1B |
+| **KMB** | Kimberly-Clark Corporation | 5.01% | 97% | $63.0B |
+| **PAYX** | Paychex, Inc. | 4.41% | 90% | $38.3B |
+| **PEP** | PepsiCo, Inc. | 4.34% | 73% | $186.5B |
+| **EXC** | Exelon Corporation | 3.88% | 65% | $44.9B |
+| **MDLZ** | Mondelez International, Inc. | 3.32% | 64% | $79.4B |
+| **AEP** | American Electric Power Company, Inc. | 3.14% | 62% | $67.5B |
+| **XEL** | Xcel Energy Inc. | 3.06% | 55% | $50.2B |
+| **TMUS** | T-Mobile US, Inc. | 2.99% | 39% | $178.5B |
+| **FANG** | Diamondback Energy, Inc. | 2.84% | 57% | $47.8B |
 
 ---
 
-## 💎 High-Growth Value Screener (Forward P/E < 25 & Rev. Growth > 15%)
-Identifying undervalued high-growth compounders in the index:
+## ⚡ Quickstart
 
-| Ticker | Company Name | Forward P/E | Revenue Growth | Net Margin | Market Cap |
-|:---|:---|---:|---:|---:|---:|
-| **SNDK** | Sandisk Corporation | 2.6x | +377.9% | 67.0% | $104.6B |
-| **MU** | Micron Technology, Inc. | 3.9x | +366.3% | 69.3% | $904.5B |
-| **FANG** | Diamondback Energy, Inc. | 8.2x | +32.0% | 11.6% | $47.8B |
-| **NVDA** | NVIDIA Corporation | 8.5x | +103.2% | 62.5% | $3394.6B |
-| **WDC** | Western Digital Corporation | 9.2x | +55.5% | 69.2% | $137.2B |
-| **STX** | Seagate Technology Holdings plc | 9.5x | +61.0% | 31.9% | $140.4B |
-| **AMAT** | Applied Materials, Inc. | 12.8x | +53.1% | 29.3% | $250.1B |
-| **KDP** | Keurig Dr Pepper Inc. | 13.0x | +70.6% | 7.1% | $46.6B |
-| **AVGO** | Broadcom Inc. | 13.0x | +96.7% | 42.7% | $1912.6B |
-| **REGN** | Regeneron Pharmaceuticals, Inc. | 14.1x | +36.3% | 28.5% | $106.5B |
+```bash
+# 1. Clone & install
+git clone https://github.com/muhamatirham99-collab/nasdaq100-market-analysis.git
+cd nasdaq100-market-analysis
+pip install -r requirements.txt
 
----
+# 2. Refresh data (prices + fundamentals via Yahoo Finance API)
+python scripts/fetch_data.py
 
-## 📈 Wall Street Consensus Upside Opportunities
-Top conviction picks according to analyst mean price targets (min. 5 analyst opinions):
+# 3. Recompute quant scores
+python scripts/quant_scoring.py
 
-| Ticker | Company Name | Close Price | Target Mean | Upside % | Recommendation |
-|:---|:---|---:|---:|---:|:---:|
-| **MSTR** | Strategy Inc | $57.98 | $204.67 | **+253.0%** | `strong_buy` |
-| **SNDK** | Sandisk Corporation | $91.85 | $220.45 | **+140.0%** | `strong_buy` |
-| **NBIS** | Nebius Group | $99.37 | $218.27 | **+119.7%** | `buy` |
-| **LRCX** | Lam Research Corporation | $191.13 | $330.07 | **+72.7%** | `strong_buy` |
-| **AMAT** | Applied Materials, Inc. | $317.75 | $539.69 | **+69.8%** | `strong_buy` |
-| **SPCX** | Space Exploration Technologies Corp. | $151.77 | $251.36 | **+65.6%** | `buy` |
-| **NVDA** | NVIDIA Corporation | $141.44 | $231.21 | **+63.5%** | `buy` |
-| **MU** | Micron Technology, Inc. | $800.00 | $1298.69 | **+62.3%** | `strong_buy` |
-| **STX** | Seagate Technology Holdings plc | $611.68 | $957.96 | **+56.6%** | `buy` |
-| **WDC** | Western Digital Corporation | $366.45 | $569.50 | **+55.4%** | `buy` |
+# 4. Regenerate all charts
+python scripts/generate_charts.py
+
+# 5. Launch the interactive dashboard
+streamlit run app/dashboard.py
+```
 
 ---
 
 ## 📂 Repository Architecture
-- `nasdaq100_all_101_extended.csv`: Master dataset containing all 101 constituents and 33 quantitative metrics.
-- `nasdaq100_top30.csv`: Filtered top 30 index components by market cap with real-time pricing.
-- `README.md`: Institutional executive summary and quantitative factor breakdown.
 
-## ⚙️ Methodology & Disclaimer
-Data is retrieved programmatically via `yfinance` and verified against index listings. This repository is designed for educational, research, and quantitative screening purposes and does not constitute financial advice.
+```
+nasdaq100-market-analysis/
+├── README.md                          ← You are here
+├── requirements.txt
+├── LICENSE
+├── .github/workflows/refresh-data.yml ← Auto-refresh pipeline (weekdays 22:00 UTC)
+├── app/
+│   └── dashboard.py                   ← Interactive Streamlit screener
+├── scripts/
+│   ├── fetch_data.py                  ← yfinance data pipeline
+│   ├── quant_scoring.py               ← 5-pillar composite scoring model
+│   └── generate_charts.py             ← Publication-grade chart generator
+├── data/
+│   ├── nasdaq100_constituents.csv     ← 101 index members
+│   ├── nasdaq100_latest.csv           ← Latest OHLCV snapshot
+│   ├── nasdaq100_all_101_extended.csv ← 33-metric fundamentals (master)
+│   ├── nasdaq100_top30.csv            ← Top 30 by market cap
+│   └── quant_scores.csv               ← Composite scores, ranks & signals
+└── assets/                            ← Generated vector charts (SVG)
+```
+
+---
+
+## 🔬 Methodology
+
+- **Universe:** 101 securities (100 companies; Alphabet dual-class GOOGL/GOOG) — constituents as of Dec 21, 2026
+- **Price data:** Latest daily OHLCV via Yahoo Finance
+- **Fundamentals:** Trailing/forward valuation, margins, ROE/ROA, cash flow, balance sheet, analyst consensus (`yfinance`)
+- **Scoring:** Percentile-rank normalization (0–100) within the index, weighted across 5 factor pillars; missing pillars are re-normalized
+- **Signals:** Threshold labels derived solely from the composite score
+
+> ⚠️ **Disclaimer:** This project is for educational and research purposes only. It is **not** financial advice. Data is sourced from Yahoo Finance and may be delayed or contain errors. Always do your own due diligence.
+
+---
+
+<div align="center">
+
+**⭐ If you find this project useful, consider giving it a star!**
+
+</div>
